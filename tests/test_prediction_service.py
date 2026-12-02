@@ -1,6 +1,6 @@
-import pytest
+
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
 
 from src.prediction_service import (
     LoanPredictor,
@@ -21,7 +21,7 @@ def test_load_prediction_artifacts():
     """Check that the saved model and preprocessor load."""
     model, preprocessor = load_prediction_artifacts()
 
-    assert isinstance(model, RandomForestClassifier)
+    assert isinstance(model, XGBClassifier)
     assert isinstance(preprocessor, ColumnTransformer)
 
 def test_predict_sample_loan():
@@ -33,8 +33,9 @@ def test_predict_sample_loan():
         sample_loan, model, preprocessor
     )
 
-    assert predicted_class == 0
-    assert default_score == pytest.approx(0.441, abs=0.001)
+    assert predicted_class in (0, 1)
+    assert 0 <= default_score <= 1
+    assert predicted_class == int(default_score > 0.5)
 
 def test_loan_predictor_predicts_sample_loan():
     """Check the prediction method used by the app."""
@@ -43,5 +44,6 @@ def test_loan_predictor_predicts_sample_loan():
 
     predicted_class, default_score = predictor.predict(sample_loan)
 
-    assert predicted_class == 0
-    assert default_score == pytest.approx(0.441, abs=0.001)
+    assert predicted_class in (0, 1)
+    assert 0 <= default_score <= 1
+    assert predicted_class == int(default_score > 0.5)

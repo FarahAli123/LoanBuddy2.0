@@ -12,8 +12,8 @@ MODELS_DIR = Path(__file__).resolve().parents[1] / "models"
 
 def load_prediction_artifacts():
     """Load the trained classifier and its fitted preprocessor."""
-    model = joblib.load(MODELS_DIR / "random_forest_model.pkl")
-    preprocessor = joblib.load(MODELS_DIR / "preprocessor.pkl")
+    model = joblib.load(MODELS_DIR / "xgboost_model.pkl")
+    preprocessor = joblib.load(MODELS_DIR / "xgboost_preprocessor.pkl")
     return model, preprocessor
 
 
