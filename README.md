@@ -5,7 +5,7 @@ Stevens Institute of Technology
 CPE 551 - Engineering Programming: Python  
 Final Course Project · Fall 2026
 
-LoanBuddy 2.0 is a desktop application developed using Python that uses a trained Random Forest model to estimate loan default risk based on historical SBA loan data. Users can change loan information, such as the loan amount, interest rate, and loan term, and compare the model's predictions.
+LoanBuddy 2.0 is a Python desktop application that uses a trained XGBoost model to estimate loan default risk based on historical SBA loan data. Users can change loan information, such as the loan amount, interest rate, and loan term, and compare the model's predictions.
 
 The application also includes a recession simulator that compares loan risk under baseline, mild recession, and severe recession scenarios. The financial assistant uses the prediction and simulation results to provide a financial assessment and recommendations. Users can also export their financial assessment as a report.
 
@@ -37,7 +37,7 @@ python -m gui.dashboard
 
 The application opens the main dashboard, where users can access the loan prediction, recession simulator, and financial assistant features.
 
-The app uses saved models and preprocessors from the `models/` folder. These saved files allow the application to run without retraining the models, as long as all required files are available.
+The app loads previously trained models and preprocessors from the `models/` folder. Make sure all required model files are available before running the application.
 
 ### Loan prediction
 
