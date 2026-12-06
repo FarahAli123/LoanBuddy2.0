@@ -1,9 +1,15 @@
 # LoanBuddy 2.0
 
 **Janki Desai and Farah Ali**  
-CPE 551 Course Project Milestone · November 17, 2026
+Stevens Institute of Technology  
+CPE 551 - Engineering Programming: Python  
+Final Course Project · Fall 2026
 
-LoanBuddy is a desktop demo that uses a trained Random Forest model to estimate default risk for a sample SBA loan. You can change the sample loan’s initial interest rate and compare the model’s predictions. A separate notebook combines monthly economic data from FRED and calculates year-over-year inflation.
+LoanBuddy 2.0 is a Python desktop application that uses a trained XGBoost model to estimate loan default risk based on historical SBA loan data. Users can change loan information, such as the loan amount, interest rate, and loan term, and compare the model's predictions.
+
+The application also includes a recession simulator that compares loan risk under baseline, mild recession, and severe recession scenarios. The financial assistant uses the prediction and simulation results to provide a financial assessment and recommendations. Users can also export their financial assessment as a report.
+
+A separate notebook combines monthly economic data from FRED and calculates year-over-year inflation.
 
 ## Set up the project
 
@@ -17,25 +23,50 @@ python -m tkinter
 
 Close the test window once it opens. If Python reports that `tkinter` or `_tkinter` is missing, use a Python installation that includes Tkinter.
 
-Install the dependencies used to run the prediction demo and process the data.
+Install the dependencies used to run LoanBuddy 2.0 and process the data.
 
 ```bash
-python -m pip install scikit-learn==1.9.1 numpy==2.5.4 scipy==1.18.1 pandas==3.1.1 joblib==1.6.0
+python -m pip install scikit-learn==1.9.1 numpy==2.5.4 scipy==1.18.1 pandas==3.1.1 joblib==1.6.0 matplotlib==3.11.2 customtkinter xgboost==3.4.1
 ```
 
-## Run the prediction demo
+## Run LoanBuddy 2.0
 
 ```bash
-python -m gui.loanbuddy_gui
+python -m gui.dashboard
 ```
 
-The app uses `LoanPredictor` to load `models/random_forest_model.pkl` and `models/preprocessor.pkl` at startup. These saved files let the demo run without retraining the model or opening either notebook.
+The application opens the main dashboard, where users can access the loan prediction, recession simulator, and financial assistant features.
 
-1. Click **Predict** with the prefilled interest rate. The app displays a predicted class and a model default score.
-2. Enter `8.5` for an interest rate of 8.5% and click **Predict** again.
-3. Try `12` for 12% and compare the scores. The predicted class may stay the same even if the score changes.
+The app loads previously trained models and preprocessors from the `models/` folder. Make sure all required model files are available before running the application.
 
-Only the interest-rate input changes across these scenarios. The score reflects the model’s prediction for the sample loan.
+### Loan prediction
+
+1. Select **Loan Prediction** from the sidebar.
+2. Enter or modify the loan amount, SBA guaranteed amount, interest rate, loan term, and other loan information.
+3. Generate a prediction to view the predicted loan outcome, default risk score, and risk category.
+4. Try changing the interest rate to `8.5` or `12` and compare the results.
+5. Reset the form to return to the original loan values.
+
+The SBA guaranteed amount cannot exceed the total loan amount. The predicted class may stay the same even if the risk score changes. The score represents the model's estimated risk and does not guarantee whether a loan will default.
+
+### Recession simulator
+
+1. Select **Recession Simulator** from the sidebar.
+2. Adjust the unemployment rate, federal funds rate, and inflation rate using the sliders.
+3. Run a simulation to view the results under the selected economic conditions.
+4. Compare the baseline, mild recession, and severe recession scenarios.
+5. Reset the economic conditions to return to the original values.
+
+The simulator allows users to compare how changes in economic conditions may affect loan risk.
+
+### Financial assistant
+
+1. Select **Financial Assistant** from the sidebar.
+2. Generate a financial assessment based on the loan information.
+3. Review the predicted risk, financial recommendations, and recession analysis.
+4. Copy the financial report or download it as a text file.
+
+The financial assistant helps users understand the results from the loan prediction and recession simulator.
 
 ## Run the automated tests
 
@@ -44,7 +75,12 @@ python -m pip install pytest
 python -m pytest tests/ -q
 ```
 
-The full suite contains **five tests**. Three check that the saved model and preprocessor load and that the sample loan prediction works through both the service function and the `LoanPredictor` class. Two check that `FredData` combines the monthly series by date and calculates year-over-year inflation, including when the prior year’s CPI is missing.
+The test suite checks the loan prediction service, FRED data processing, recession simulator, and financial assistant.
+
+- The loan prediction tests check that the saved model and preprocessor load and that the loan prediction works through both the service function and the `LoanPredictor` class.
+- The FRED tests check that `FredData` combines the monthly series by date and calculates year-over-year inflation, including when the prior year's CPI is missing.
+- The recession simulator tests check model loading, predictions, and comparisons between different economic scenarios.
+- The financial assistant tests check risk classification, financial recommendations, and financial report generation.
 
 ## Work with the notebooks
 
@@ -60,4 +96,17 @@ The full suite contains **five tests**. Three check that the saved model and pre
 - `CPIAUCSL.csv` — Consumer Price Index
 - `FEDFUNDS.csv` — federal funds rate
 
-Run the notebook cells in order. The notebook combines the series by month, calculates year-over-year inflation where both CPI values are available, and saves the result to `data/processed/fred_monthly.csv`. The prediction demo can run independently of this notebook.
+Run the notebook cells in order. The notebook combines the series by month, calculates year-over-year inflation where both CPI values are available, and saves the result to `data/processed/fred_monthly.csv`.
+
+## Data sources
+
+- SBA loan data: https://data.sba.gov/dataset/7a-504-foia
+- FRED economic data: https://fred.stlouisfed.org/
+
+## Project limitations
+
+LoanBuddy 2.0 uses historical data to estimate loan default risk. The model's predictions do not guarantee future loan outcomes.
+
+The recession simulator uses hypothetical economic conditions to compare loan risk under different scenarios. The financial assistant provides general recommendations based on the program's results.
+
+This application was developed for educational purposes.
