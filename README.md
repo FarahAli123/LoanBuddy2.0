@@ -29,6 +29,16 @@ Install the dependencies used to run LoanBuddy 2.0 and process the data.
 python -m pip install scikit-learn==1.9.1 numpy==2.5.4 scipy==1.18.1 pandas==3.1.1 joblib==1.6.0 matplotlib==3.11.2 customtkinter xgboost==3.4.1
 ```
 
+### Additional setup for macOS
+
+If XGBoost fails to load because OpenMP is missing, install Homebrew from https://brew.sh/ and run the following command:
+
+```bash
+brew install libomp
+```
+
+Once OpenMP is installed, continue with the instructions below to run the application.
+
 ## Run LoanBuddy 2.0
 
 ```bash
@@ -37,7 +47,7 @@ python -m gui.dashboard
 
 The application opens the main dashboard, where users can access the loan prediction, recession simulator, and financial assistant features.
 
-The app loads previously trained models and preprocessors from the `models/` folder. Make sure all required model files are available before running the application.
+The app loads previously trained models and preprocessors from the `models/` folder. The saved model files are included in the repository, so users do not need to retrain the models before running the application.
 
 ### Loan prediction
 
@@ -94,7 +104,7 @@ The test suite checks the loan prediction service, FRED data processing, recessi
 
 - `UNRATE.csv` — unemployment rate
 - `CPIAUCSL.csv` — Consumer Price Index
-- `FEDFUNDS.csv` — federal funds rate
+- `FEDFUNDS.csv` — Federal funds rate
 
 Run the notebook cells in order. The notebook combines the series by month, calculates year-over-year inflation where both CPI values are available, and saves the result to `data/processed/fred_monthly.csv`.
 
