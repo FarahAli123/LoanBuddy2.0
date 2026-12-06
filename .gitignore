@@ -3,8 +3,14 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .idea/
-data/raw/
-data/processed/
-models/*.pkl
-models/*.joblib
+
+# Large SBA datasets
+data/raw/FOIA_*.csv
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+
+# Backup files
 *.bak
