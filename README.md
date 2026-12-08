@@ -1,11 +1,11 @@
-# LoanBuddy 2.0
+# LoanBuddy
 
 **Janki Desai and Farah Ali**  
 Stevens Institute of Technology  
 CPE 551 - Engineering Programming: Python  
 Final Course Project · Fall 2026
 
-LoanBuddy 2.0 is a Python desktop application that uses a trained XGBoost model to estimate loan default risk based on historical SBA loan data. Users can enter or change loan information, such as the loan amount, interest rate, and loan term, and compare the model's predictions.
+LoanBuddy is a Python desktop application that uses a trained XGBoost model to estimate loan default risk based on historical SBA loan data. Users can enter or change loan information, such as the loan amount, interest rate, and loan term, and compare the model's predictions.
 
 The application also includes a recession simulator that compares loan risk under baseline, mild recession, and severe recession scenarios. The financial assistant uses the prediction and simulation results to provide a financial assessment and recommendations. Users can also export their financial assessment as a report.
 
@@ -13,7 +13,7 @@ A separate notebook combines monthly economic data from FRED and calculates year
 
 ## Set up the project
 
-We used Python 3.14.7 for this project. Open the `LoanBuddy2.0` project in PyCharm and run the commands below in the **Terminal** tab from the folder that contains this README. If your terminal uses `python3`, substitute it for `python` in each command.
+We used Python 3.14.7 for this project. Open the `LoanBuddy` project in PyCharm and run the commands below in the **Terminal** tab from the folder that contains this README. If your terminal uses `python3`, substitute it for `python` in each command.
 
 First, check that Tkinter is working.
 
@@ -23,7 +23,7 @@ python -m tkinter
 
 Close the test window once it opens. If Python reports that `tkinter` or `_tkinter` is missing, use a Python installation that includes Tkinter.
 
-Install the libraries needed to run LoanBuddy 2.0.
+Install the libraries needed to run LoanBuddy.
 
 ```bash
 python -m pip install scikit-learn==1.9.1 numpy==2.5.4 scipy==1.18.1 pandas==3.1.1 joblib==1.6.0 matplotlib==3.11.2 customtkinter xgboost==3.4.1
@@ -58,7 +58,7 @@ Check that XGBoost is working:
 python -c "import xgboost; print(xgboost.__version__)"
 ```
 
-## Run LoanBuddy 2.0
+## Run LoanBuddy
 
 ```bash
 python -m gui.dashboard
@@ -141,7 +141,7 @@ Run the notebook cells in order. The notebook combines the datasets by month, ca
 
 ## Project limitations
 
-LoanBuddy 2.0 uses historical data to estimate loan default risk, but its predictions are not guaranteed.
+LoanBuddy uses historical data to estimate loan default risk, but its predictions are not guaranteed.
 
 The recession simulator uses hypothetical economic conditions to compare loan risk. The financial assistant provides general recommendations based on the program's results.
 
